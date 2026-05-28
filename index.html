@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D Surus</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+        
+        /* Oyun dünyası */
+        #gameCanvas { display: block; width: 100%; height: 100%; }
+
+        /* Arayüz katmanı - Z-index en üstte */
+        #uiLayer { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            z-index: 999999; pointer-events: none; /* Arayüzün altına tıklanabilsin */
+        }
+        
+        /* Butonlar - Tıklamayı zorunlu kıl */
+        .btn { 
+            pointer-events: auto; /* Tıklamayı burada açıyoruz */
+            width: 80%; max-width: 300px; padding: 20px; margin: 10px; 
+            background: #222; color: #fff; border: 2px solid #555; 
+            border-radius: 12px; font-size: 20px; font-weight: bold; cursor: pointer;
+        }
+        .btn.active { background: #ff0055; border-color: #ff0055; }
+        #startBtn { background: #00ffcc; color: #000; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="uiLayer">
+        <button class="btn active" onclick="setCar('tesla')">Tesla</button>
+        <button class="btn" onclick="setCar('cyber')">Cybertruck</button>
+        <button class="btn" onclick="setCar('tir')">Tır</button>
+        <button id="startBtn" class="btn" onclick="startGame()">SÜRÜŞÜ BAŞLAT</button>
+    </div>
+
+    <script>
+        // Basit bir oyun döngüsü
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function setCar(type) {
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            console.log('Seçilen araç: ' + type);
+        }
+
+        function startGame() {
+            document.getElementById('uiLayer').style.display = 'none';
+            alert('Oyun başladı! Artık canvas aktif.');
+        }
+
+        // Canvas'ı boyayalım ki çalıştığı belli olsun
+        function draw() {
+            ctx.fillStyle = '#111';
+            ctx.fillRect(0,0, canvas.width, canvas.height);
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
